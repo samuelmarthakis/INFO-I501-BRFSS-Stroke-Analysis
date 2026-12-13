@@ -183,7 +183,7 @@ The final cleaned dataset was exported as a CSV file and stored in the team's My
 
 The complete data cleansing analysis is available in:
 
-`Stroke_Data_Cleansing.ipynb`
+`Stroke_Data_Cleansing_final.ipynb`
 
 ## Logistic Regression Analysis
 The Logistic Regression analysis evaluates the predictive contribution of different factor groups and examines methods for addressing class imbalance.
@@ -309,7 +309,7 @@ The Random Forest results should be interpreted alongside the Logistic Regressio
 
 The complete Random Forest analysis is available in:
 
-`stroke_data_random_forest (1).ipynb`
+`stroke_data_random_forest_final.ipynb`
 
 ## Tools and Technologies
 - Python
@@ -322,8 +322,8 @@ The complete Random Forest analysis is available in:
 
 ## Project Files
 - `Log_Regress_2.ipynb` - Logistic Regression analysis using the team's cleaned dataset.
-- `Stroke_Data_Cleansing.ipynb` - Data quality assessment, duplicate examination, BMI assessment, feature selection, database storage, and final dataset validation.
-- `stroke_data_random_forest (1).ipynb` - Random Forest classification, model evaluation, confusion matrix, ROC curve, precision-recall curve, and feature importance analysis.
+- `Stroke_Data_Cleansing_final.ipynb` - Data quality assessment, duplicate examination, BMI assessment, feature selection, database storage, and final dataset validation.
+- `stroke_data_random_forest_final.ipynb` - Random Forest classification, model evaluation, confusion matrix, ROC curve, precision-recall curve, and feature importance analysis.
 - `BRFSS_Stroke_Cleaned.csv` - Cleaned dataset exported from the data cleansing notebook.
 - `stroke_data_cleaned_restored.csv` - Restored cleaned dataset used as input for the Random Forest analysis.
 
