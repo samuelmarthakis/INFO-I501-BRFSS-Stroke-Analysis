@@ -183,7 +183,7 @@ The final cleaned dataset was exported as a CSV file and stored in the team's My
 
 The complete data cleansing analysis is available in:
 
-`Stroke_Data_Cleansing_final.ipynb`
+`data_cleansing.ipynb`
 
 ## Logistic Regression Analysis
 The Logistic Regression analysis evaluates the predictive contribution of different factor groups and examines methods for addressing class imbalance.
@@ -198,7 +198,7 @@ It also examines how different class-balancing approaches affect model performan
 
 The complete analysis is available in:
 
-`Log_Regress_2.ipynb`
+`logistic_regression.ipynb`
 
 Final results should be interpreted alongside the Decision Tree and Random Forest analyses before drawing overall conclusions.
 
@@ -309,7 +309,7 @@ The Random Forest results should be interpreted alongside the Logistic Regressio
 
 The complete Random Forest analysis is available in:
 
-`stroke_data_random_forest_final.ipynb`
+`random_forest.ipynb`
 
 ## Tools and Technologies
 - Python
@@ -321,20 +321,12 @@ The complete Random Forest analysis is available in:
 - SQL / phpMyAdmin for dataset storage and management
 
 ## Project Files
-- `Log_Regress_2.ipynb` - Logistic Regression analysis using the team's cleaned dataset.
-- `Stroke_Data_Cleansing_final.ipynb` - Data quality assessment, duplicate examination, BMI assessment, feature selection, database storage, and final dataset validation.
-- `stroke_data_random_forest_final.ipynb` - Random Forest classification, model evaluation, confusion matrix, ROC curve, precision-recall curve, and feature importance analysis.
-- `BRFSS_Stroke_Cleaned.csv` - Cleaned dataset exported from the data cleansing notebook.
-- `stroke_data_cleaned_restored.csv` - Restored cleaned dataset used as input for the Random Forest analysis.
-
-Additional project files will be added as the remaining analyses are finalized.
-
-These will include work related to:
-- Data cleaning and validation
-- Descriptive statistics and visualizations
-- Correlation and association analysis
-- Decision Tree classification
-- Random Forest classification
+- `logistic_regression.ipynb` - Logistic Regression analysis using the team's cleaned dataset.
+- `data_cleansing.ipynb` - Data quality assessment, duplicate examination, BMI assessment, feature selection, database storage, and final dataset validation.
+- `random_forest.ipynb` - Random Forest classification, model evaluation, confusion matrix, ROC curve, precision-recall curve, and feature importance analysis.
+- `decision_tree.ipynb` - Decision Tree model development and evaluation.
+- `correlation_analysis.ipynb` - Spearman correlation analysis and chi-square testing for independence.
+- `descriptive_stats_visualizations.ipynb` - Descriptive statistics, variable distributions, and exploratory data analysisÍÍ.
 
 ## Running the Code
 The analyses were developed using Python and Jupyter Notebook.
