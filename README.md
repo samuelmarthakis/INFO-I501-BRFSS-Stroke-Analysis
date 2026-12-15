@@ -1,3 +1,4 @@
+```
 # INFO-I501: BRFSS Stroke Analysis
 
 ## Project Title
@@ -25,7 +26,7 @@ The study proposes two hypotheses:
 1. Clinical and lifestyle factors will have stronger associations with reported stroke history than demographic, socioeconomic, and healthcare-access factors.
 2. Combining all selected predictor groups will improve classification performance compared with using either group independently.
 
-These hypotheses will be evaluated through statistical analysis and machine-learning comparisons.
+These hypotheses were evaluated through statistical analysis and machine-learning comparisons.
 
 ## Dataset
 - **Source:** 2015 BRFSS-derived dataset
@@ -97,10 +98,12 @@ Three classification algorithms are included in the project:
 2. Decision Tree
 3. Random Forest
 
-Models are compared using:
-- Clinical and lifestyle predictors
-- Demographic, socioeconomic, and healthcare-access predictors
-- All selected predictors combined
+The Logistic Regression analysis compared three predictor sets:
+- Seven clinical and lifestyle predictors
+- Six demographic, socioeconomic, and healthcare-access predictors
+- All 13 predictors combined
+
+Decision Tree and Random Forest were also used as classification approaches. The models were evaluated using their reported performance metrics, with attention to class imbalance.
 
 ### Model Evaluation
 Performance is evaluated using:
@@ -200,7 +203,11 @@ The complete analysis is available in:
 
 `logistic_regression.ipynb`
 
-Final results should be interpreted alongside the Decision Tree and Random Forest analyses before drawing overall conclusions.
+Logistic Regression results were interpreted alongside the Decision Tree and Random Forest analyses when drawing overall conclusions.
+
+## Decision Tree Analysis
+
+Decision Tree was used as an additional classification approach for reported stroke history. Its development and evaluation are documented in `decision_tree.ipynb`. The results should be considered alongside Logistic Regression and Random Forest, particularly when comparing recall, precision, F1-score, and the effects of class imbalance.
 
 ## Random Forest Analysis
 
@@ -326,31 +333,40 @@ The complete Random Forest analysis is available in:
 - `random_forest.ipynb` - Random Forest classification, model evaluation, confusion matrix, ROC curve, precision-recall curve, and feature importance analysis.
 - `decision_tree.ipynb` - Decision Tree model development and evaluation.
 - `correlation_analysis.ipynb` - Spearman correlation analysis and chi-square testing for independence.
-- `descriptive_stats_visualizations.ipynb` - Descriptive statistics, variable distributions, and exploratory data analysisÍÍ.
+- `descriptive_stats_visualizations.ipynb` - Descriptive statistics, variable distributions, and exploratory data analysis.
 
 ## Running the Code
-The analyses were developed using Python and Jupyter Notebook.
 
-To reproduce the analyses:
+The analyses were developed using Python and Jupyter Notebook. The group used a shared MySQL database to store and retrieve the cleaned BRFSS-derived data. Access to the group's database is not required if a compatible cleaned CSV is available and the notebook data-loading cells are configured to use it.
 
-1. Download the project notebooks from this repository.
-2. Install the required Python packages.
-3. Obtain the BRFSS-derived dataset from the source linked above.
-4. Prepare the selected variables according to the project's data-cleaning procedures.
-5. Update dataset paths or database connections in the notebooks as needed.
-6. Run the notebook cells in order.
+### Setup and execution
 
-The notebooks require access to the appropriate cleaned dataset.
+1. Download the `.ipynb` notebooks from this repository.
+2. Install Python and Jupyter Notebook and the Python packages required by the notebooks. For the core analysis packages, run:
 
-Any necessary database credentials should be configured locally and must not be committed to this public repository.
+   ```bash
+   pip install jupyter pandas numpy matplotlib scikit-learn
+   ```
+
+   Some notebooks may need additional packages or a MySQL driver; review their import statements.
+3. Obtain the source BRFSS-derived dataset from the Kaggle link in the **Dataset Source** section.
+4. Use `data_cleansing.ipynb` to inspect the source data, select the 13 predictors and stroke-history outcome, and prepare the cleaned dataset. The cleaned dataset should contain 253,680 records and 14 selected variables, as described above.
+5. Choose the appropriate data-access method below and update file paths or connection settings in the notebook data-loading cells.
+6. Run the descriptive statistics and association notebooks, then the Logistic Regression, Decision Tree, and Random Forest notebooks. Run the cells in each notebook in order.
+
+### Data access: MySQL or CSV
+
+- **Shared MySQL database:** The group used MySQL for data storage and access. Only users with authorized access can connect to that database. Configure the host, database, username, password, and other necessary connection settings locally. Never include credentials or private connection details in this public repository.
+- **Local CSV alternative:** Where a notebook supports CSV input, load the cleaned dataset exported from the data-cleansing process. Update the CSV path in that notebook. If a notebook currently loads data only from MySQL, its data-loading cell will need to be adapted to use the local CSV. The cleaned CSV is not listed among the notebook files above; verify that it is available or generate it from the source data before attempting to run the downstream analyses.
+
+The goal is to use the same selected variables and stroke-history outcome regardless of the data-loading method. Changes to loading code may be required; the supplied notebooks are not guaranteed to run unchanged without the original database access or local dataset paths.
 
 ### Additional Execution Notes
 
-The data cleansing notebook should be used to prepare and validate the dataset before running the machine-learning notebooks.
-
-The Random Forest notebook requires the cleaned dataset containing all 14 selected variables. The CSV filename or path should be updated if necessary.
-
-Database insertion cells should not be executed repeatedly on populated tables because this may create additional duplicate records. Existing database tables and record counts should be verified before uploading data.
+- Perform data cleansing and validation before running the downstream analyses.
+- The Random Forest notebook requires the cleaned dataset with all 14 selected variables (13 predictors plus the stroke outcome). Other notebooks may use subsets or differently prepared versions of these fields, as specified in their code.
+- Do not repeatedly execute database insertion cells against existing populated tables, as this could create additional duplicate records. Verify table names and record counts first.
+- Never commit credentials, passwords, connection strings containing secrets, or other private information to a public repository.
 
 ## Study Limitations
 Several limitations should be considered when interpreting the findings:
@@ -418,4 +434,5 @@ https://doi.org/10.1023/A:1010933404324
 Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.
 https://jmlr.org/papers/v12/pedregosa11a.html
 
-Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS
+Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. *PLOS ONE, 10*(3), e0118432.
+https://doi.org/10.1371/journal.pone.0118432
